@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expodium</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 15vw;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0;
+            z-index: 10;
+            letter-spacing: -2px;
+        }
+
+        .button-container {
+            position: absolute;
+            bottom: 60px;
+            z-index: 10;
+        }
+
+        .join-button {
+            display: inline-block;
+            padding: 18px 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #000;
+            background-color: #00ff00; /* Ярко-зеленый */
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .join-button:active {
+            transform: scale(0.95); /* Эффект нажатия для телефона */
+        }
+
+        /* Снег */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        function createSnow() {
+            const snowCount = 40;
+            for (let i = 0; i < snowCount; i++) {
+                let flake = document.createElement('div');
+                flake.className = 'snowflake';
+                let size = Math.random() * 5 + 2 + 'px';
+                flake.style.width = size;
+                flake.style.height = size;
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = Math.random() * 3 + 2 + 's';
+                flake.style.opacity = Math.random();
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(flake);
+            }
+        }
+        createSnow();
+    </script>
+
+    <h1>Expodium</h1>
+
+    <div class="button-container">
+        <a href="https://t.me/Expodium_so2" class="join-button">Join</a>
+    </div>
+
+</body>
+</html>
